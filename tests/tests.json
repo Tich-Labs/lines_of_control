@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Editorial theme across research screens",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "editorial typography",
+      "forest green and ivory theme",
+      "sidebar",
+      "screening suggestions",
+      "existing workflow"
+    ],
+    "description": "Verify new theme without changing functionality.",
+    "steps": [
+      "Open Overview",
+      "Review serif headings and editorial palette",
+      "Open Survey screening",
+      "Check readable suggested classifications",
+      "Open Stage 3"
+    ],
+    "expected": "Editorial typography and green/ivory styling consistently apply, screening and Stage 3 remain functional."
+  },
+  {
+    "name": "Participant mobile readability",
+    "viewport": "mobile",
+    "covers": [
+      "mobile responsive design",
+      "consent spacing",
+      "participant stages",
+      "contact panel"
+    ],
+    "description": "Ensure typography and contrast remain usable on mobile.",
+    "steps": [
+      "Open Stage 1 on mobile",
+      "Review consent spacing",
+      "Continue to Stage 2",
+      "Open completion contact panel"
+    ],
+    "expected": "Text remains readable, no horizontal overflow, and controls retain clear spacing."
+  }
+]
