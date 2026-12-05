@@ -9,6 +9,7 @@ import CasesPage from './researcher/CasesPage';
 import EvidenceTrackerPage from './researcher/EvidenceTrackerPage';
 import ExportsPage from './researcher/ExportsPage';
 import { Person, Case } from './researcher/screening';
+import { loadPeople, savePeople, loadCases, saveCases } from './data/demoStore';
 import {
   LayoutDashboard,
   Users,
@@ -152,38 +153,16 @@ function App() {
   const [tab, setTab] = useState('dashboard');
   const [participantAnswers,setParticipantAnswers]=useState<Record<string,string[]>>({});
   const [referenceCode,setReferenceCode]=useState('');
-  const [people, setPeople] = useState<Person[]>(() => {
-    try {
-      return (
-        JSON.parse(localStorage.getItem('loc-survey-calibrated-v2-people') || 'null') || seed
-      );
-    } catch {
-      return seed;
-    }
-  });
-  const [cases, setCases] = useState<Case[]>(() => {
-    try {
-      return (
-        JSON.parse(localStorage.getItem('loc-survey-calibrated-v2-cases') || 'null') ||
-        initialCases
-      );
-    } catch {
-      return initialCases;    }
-  });
+  const [people, setPeople] = useState<Person[]>(() => loadPeople<Person[]>(seed));
+  const [cases, setCases] = useState<Case[]>(() => loadCases<Case[]>(initialCases));
   const [selected, setSelected] = useState('LOC-001');
   const [query, setQuery] = useState('');
   const [newCase, setNewCase] = useState(false);
   const [profileView, setProfileView] = useState<'survey' | 'screening' | 'cases'>('survey');
   const [caseTitle, setCaseTitle] = useState('');
   const [caseEvidence, setCaseEvidence] = useState('');
-  useEffect(
-    () => localStorage.setItem('loc-survey-calibrated-v2-people', JSON.stringify(people)),
-    [people]
-  );
-  useEffect(
-    () => localStorage.setItem('loc-survey-calibrated-v2-cases', JSON.stringify(cases)),
-    [cases]
-  );
+  useEffect(() => savePeople(people), [people]);
+  useEffect(() => saveCases(cases), [cases]);
   const active = people.find(p => p.id === selected) || people[0];
   const changePerson = (patch: Partial<Person>) =>
     setPeople(prev =>
